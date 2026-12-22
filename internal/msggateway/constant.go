@@ -34,6 +34,7 @@ const (
 const (
 	GoSDK = "go"
 	JsSDK = "js"
+	PbSDK = "pb"
 )
 
 const (

@@ -173,7 +173,7 @@ func (c *UserConnContext) checkInfo(info *UserConnContextInfo) error {
 	switch info.SDKType {
 	case "":
 		info.SDKType = GoSDK
-	case GoSDK, JsSDK:
+	case GoSDK, JsSDK, PbSDK:
 	default:
 		return servererrs.ErrConnArgsErr.WrapMsg("sdkType is invalid")
 	}
@@ -245,6 +245,8 @@ func (c *UserConnContext) GetSDKType() string {
 		return GoSDK
 	case JsSDK:
 		return JsSDK
+	case PbSDK:
+		return PbSDK
 	default:
 		return ""
 	}

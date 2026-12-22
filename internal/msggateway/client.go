@@ -102,9 +102,12 @@ func (c *Client) ResetClient(ctx *UserConnContext, conn ClientConn, longConnServ
 	if c.subUserIDs != nil {
 		clear(c.subUserIDs)
 	}
-	if c.SDKType == GoSDK {
+	switch c.SDKType {
+	case GoSDK:
 		c.Encoder = NewGobEncoder()
-	} else {
+	case PbSDK:
+		c.Encoder = NewProtoEncoder()
+	default:
 		c.Encoder = NewJsonEncoder()
 	}
 	c.subUserIDs = make(map[string]struct{})
